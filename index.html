@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Russet Studio — Furniture & Interior Design</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --bg: rgb(245, 240, 230); /* Primary background: creamy white */
+            --text: rgb(101, 54, 30); /* Primary text: deep russet */
+            --secondary-text: rgb(101, 54, 30); /* Headlines/subheadings */
+            --muted: rgb(140, 120, 110); /* Muted/tertiary text */
+            --elevated: rgb(250, 247, 241); /* Cards/raised sections */
+            --border: rgb(230, 222, 210); /* Subtle borders */
+            --accent: rgb(170, 88, 62); /* Terracotta accent */
+            --accent-contrast: #ffffff; /* Text on accent bg */
+            --hero-overlay-alpha: 0.14; /* Soft overlay */
+            --header-opaque-alpha: 1.00; /* Solid header */
+            --header-opaque-alpha-scrolled: 1.00; /* Solid header scrolled */
+            --radius-lg: 16px;
+            --radius-md: 12px;
+            --radius-sm: 8px;
+            --shadow-sm: 0 4px 12px rgba(0,0,0,0.06);
+            --shadow-md: 0 8px 24px rgba(0,0,0,0.08);
+        }
+
+        /* Optional Alt Themes */
+        .theme-neutral {
+            --bg: rgb(255, 255, 255);
+            --text: rgb(20, 20, 20);
+            --secondary-text: rgb(100, 100, 100);
+            --muted: rgb(140, 140, 140);
+            --elevated: rgb(248, 248, 248);
+            --border: rgb(225, 225, 225);
+            --accent: rgb(180, 160, 145);
+            --accent-contrast: #ffffff;
+            --hero-overlay-alpha: 0.18;
+            --header-opaque-alpha: 1.00;
+            --header-opaque-alpha-scrolled: 1.00;
+        }
+        .theme-luxury {
+            --bg: rgb(20, 20, 20);
+            --text: rgb(230, 230, 230);
+            --secondary-text: rgb(255, 255, 255);
+            --muted: rgb(170, 170, 170);
+            --elevated: rgb(26, 26, 26);
+            --border: rgb(51, 51, 51);
+            --accent: rgb(218, 165, 32);
+            --accent-contrast: #141414;
+            --hero-overlay-alpha: 0.70;
+            --header-opaque-alpha: 0.95;
+            --header-opaque-alpha-scrolled: 0.98;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background: var(--bg);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(0,0,0,var(--header-opaque-alpha));
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 0;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--secondary-text);
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .brand .mark {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--accent);
+            display: grid;
+            place-items: center;
+            color: var(--accent-contrast);
+            font-weight: 800;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .tabs {
+            display: flex;
+            gap: 20px;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .tabs a {
+            color: var(--secondary-text);
+            text-decoration: none;
+            font-weight: 600;
+            padding: 10px 12px;
+            border-radius: var(--radius-sm);
+            transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+        }
+
+        .tabs a:hover { background: var(--elevated); transform: translateY(-1px); }
+
+        .cta {
+            background: var(--accent);
+            color: var(--accent-contrast);
+            text-decoration: none;
+            padding: 10px 16px;
+            border-radius: 999px;
+            font-weight: 700;
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .cta:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+
+        /* Hero */
+        .hero {
+            position: relative;
+            min-height: 70vh;
+            display: grid;
+            align-items: center;
+            isolation: isolate;
+            background:
+                linear-gradient(rgba(0,0,0,var(--hero-overlay-alpha)), rgba(0,0,0,var(--hero-overlay-alpha))),
+                url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="%23AA583E" offset="0"/><stop stop-color="%23F5F0E6" offset="1"/></linearGradient></defs><rect width="1200" height="600" fill="url(%23g)"/><g fill="%2365361E" opacity="0.08"><circle cx="150" cy="120" r="80"/><circle cx="600" cy="300" r="120"/><circle cx="1000" cy="200" r="90"/></g></svg>') center/cover no-repeat;
+        }
+
+        .hero-inner { padding: 80px 0; }
+
+        .headline {
+            font-size: clamp(32px, 6vw, 64px);
+            line-height: 1.1;
+            color: var(--secondary-text);
+            margin: 0 0 16px 0;
+        }
+        .subhead {
+            font-size: clamp(16px, 2.2vw, 20px);
+            color: var(--muted);
+            margin: 0 0 28px 0;
+        }
+
+        .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 16px;
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            background: var(--elevated);
+            color: var(--secondary-text);
+            text-decoration: none;
+            font-weight: 600;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+        }
+        .btn:hover { transform: translateY(-1px); box-shadow: var(--shadow-sm); }
+        .btn-primary { background: var(--accent); color: var(--accent-contrast); border-color: transparent; }
+
+        /* Sections */
+        section { padding: 80px 0; }
+        .section-title {
+            font-size: clamp(24px, 3.5vw, 40px);
+            margin: 0 0 10px 0;
+            color: var(--secondary-text);
+            text-align: center;
+        }
+        .section-subtitle {
+            color: var(--muted);
+            text-align: center;
+            margin: 0 auto 40px auto;
+            max-width: 720px;
+        }
+
+        /* About & Services */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+        }
+        .card {
+            background: var(--elevated);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            box-shadow: var(--shadow-sm);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+        .card h3 { margin: 0 0 8px 0; color: var(--secondary-text); }
+        .card p { margin: 0; color: var(--muted); }
+
+        /* Showcase Gallery */
+        .filter-bar { display: flex; gap: 10px; justify-content: center; margin-bottom: 24px; flex-wrap: wrap; }
+        .filter-btn { padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border); background: var(--elevated); cursor: pointer; color: var(--secondary-text); }
+        .filter-btn.active, .filter-btn:hover { background: var(--accent); color: var(--accent-contrast); border-color: transparent; }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 16px;
+        }
+        .shot {
+            position: relative;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            background: var(--elevated);
+            border: 1px solid var(--border);
+            cursor: pointer;
+        }
+        .shot img { width: 100%; height: 200px; object-fit: cover; display: block; }
+        .shot .caption { position: absolute; left: 8px; bottom: 8px; background: rgba(0,0,0,0.45); color: #fff; padding: 6px 10px; border-radius: 999px; font-size: 12px; }
+
+        /* Lightbox */
+        .lightbox { position: fixed; inset: 0; background: rgba(0,0,0,0.6); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 1100; }
+        .lightbox.open { display: flex; }
+        .lightbox-content { max-width: 90vw; max-height: 80vh; border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-md); border: 1px solid var(--border); background: var(--elevated); }
+        .lightbox-content img { display: block; max-width: 90vw; max-height: 80vh; }
+
+        /* Products */
+        .products-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+        .product { background: var(--elevated); border: 1px solid var(--border); border-radius: var(--radius-md); overflow: hidden; box-shadow: var(--shadow-sm); }
+        .product img { width: 100%; height: 180px; object-fit: cover; display: block; }
+        .product .info { padding: 14px; }
+        .product .info h4 { margin: 0 0 6px 0; color: var(--secondary-text); }
+        .product .info p { margin: 0 0 10px 0; color: var(--muted); font-size: 14px; }
+        .product .actions { display: flex; gap: 8px; padding: 0 14px 14px 14px; }
+
+        /* Testimonials & Process */
+        .testimonials { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+        .quote { background: var(--elevated); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 16px; box-shadow: var(--shadow-sm); }
+        .quote p { margin: 0 0 10px 0; color: var(--muted); }
+        .quote .author { font-weight: 700; color: var(--secondary-text); }
+
+        .timeline { position: relative; margin: 20px auto 0 auto; max-width: 900px; }
+        .timeline::before { content: ""; position: absolute; left: 12px; top: 0; bottom: 0; width: 2px; background: var(--border); }
+        .step { position: relative; padding-left: 40px; margin-bottom: 18px; }
+        .step::before { content: ""; position: absolute; left: 6px; top: 4px; width: 12px; height: 12px; background: var(--accent); border-radius: 50%; }
+        .step h4 { margin: 0 0 6px 0; color: var(--secondary-text); }
+        .step p { margin: 0; color: var(--muted); }
+
+        /* Contact */
+        .contact-wrap { display: grid; grid-template-columns: 1.1fr 1fr; gap: 20px; }
+        .contact-card { background: var(--elevated); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 20px; box-shadow: var(--shadow-sm); }
+        label { display: block; font-weight: 600; color: var(--secondary-text); margin-bottom: 6px; }
+        input, textarea { width: 100%; padding: 12px; border-radius: var(--radius-sm); border: 1px solid var(--border); background: var(--bg); color: var(--text); }
+        textarea { resize: vertical; min-height: 120px; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+        /* Footer */
+        footer { border-top: 1px solid var(--border); padding: 28px 0; text-align: center; color: var(--muted); }
+        .socials { display: flex; justify-content: center; gap: 12px; margin-bottom: 10px; }
+        .socials a { color: var(--secondary-text); background: var(--elevated); border: 1px solid var(--border); width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; }
+        .socials a:hover { background: var(--accent); color: var(--accent-contrast); border-color: transparent; }
+
+        /* Utility */
+        .hidden { display: none !important; }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .contact-wrap { grid-template-columns: 1fr; }
+            nav { flex-wrap: wrap; gap: 12px; }
+        }
+    </style>
+</head>
+<body class="theme-russet">
+    <header>
+        <nav class="container">
+            <div class="brand">
+                <div class="mark">R</div>
+                <div>Russet Studio</div>
+            </div>
+            <ul class="tabs">
+                <li><a href="#home" data-tab>Home</a></li>
+                <li><a href="#about" data-tab>About</a></li>
+                <li><a href="#services" data-tab>Services</a></li>
+                <li><a href="#showcase" data-tab>Showcase</a></li>
+                <li><a href="#products" data-tab>Products</a></li>
+                <li><a href="#packages" data-tab>Packages</a></li>
+                <li><a href="#testimonials" data-tab>Testimonials</a></li>
+                <li><a href="#process" data-tab>Process</a></li>
+                <li><a href="#contact" data-tab>Contact</a></li>
+            </ul>
+            <a href="#contact" class="cta">Get a Quote</a>
+        </nav>
+    </header>
+
+    <main id="home" class="hero">
+        <div class="container hero-inner">
+            <h1 class="headline">Timeless Furniture & Interior Design</h1>
+            <p class="subhead">We craft warm, elegant spaces with bespoke furniture and interior solutions that feel like home.</p>
+            <div class="hero-actions">
+                <a class="btn btn-primary" href="#showcase"><i class="fa-solid fa-images"></i> View Showcase</a>
+                <a class="btn" href="#services"><i class="fa-solid fa-couch"></i> Our Services</a>
+            </div>
+        </div>
+    </main>
+
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title">About Russet Studio</h2>
+            <p class="section-subtitle">An atelier dedicated to natural materials, refined craftsmanship, and soulful interiors. We blend functionality with understated luxury.</p>
+            <div class="features-grid">
+                <div class="card">
+                    <h3><i class="fa-solid fa-leaf"></i> Natural Materials</h3>
+                    <p>Solid woods, linen, stone, and metals—responsibly sourced and expertly finished.</p>
+                </div>
+                <div class="card">
+                    <h3><i class="fa-solid fa-ruler-combined"></i> Bespoke Designs</h3>
+                    <p>Custom furniture and interiors tailored to your lifestyle, dimensions, and taste.</p>
+                </div>
+                <div class="card">
+                    <h3><i class="fa-solid fa-hand-sparkles"></i> Crafted to Last</h3>
+                    <p>Built by master artisans with timeless proportions and durable joinery.</p>
+                </div>
+                <div class="card">
+                    <h3><i class="fa-solid fa-seedling"></i> Sustainable Ethos</h3>
+                    <p>We minimize waste and favor finishes that age gracefully and safely.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services">
+        <div class="container">
+            <h2 class="section-title">Services</h2>
+            <p class="section-subtitle">From concept to completion—comprehensive design and fabrication for residences, retail, and hospitality.</p>
+            <div class="features-grid">
+                <div class="card">
+                    <h3>Interior Design</h3>
+                    <p>Space planning, mood boards, materials, lighting, and styling for cohesive environments.</p>
+                </div>
+                <div class="card">
+                    <h3>Bespoke Furniture</h3>
+                    <p>Dining tables, sofas, wardrobes, credenzas—made-to-measure with premium finishes.</p>
+                </div>
+                <div class="card">
+                    <h3>Kitchen & Wardrobes</h3>
+                    <p>Ergonomic layouts, premium hardware, and enduring materials for daily use.</p>
+                </div>
+                <div class="card">
+                    <h3>Renovations</h3>
+                    <p>Turnkey makeovers with careful project management and site coordination.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="showcase">
+        <div class="container">
+            <h2 class="section-title">Showcase</h2>
+            <p class="section-subtitle">Selected works across living, dining, bedrooms, kitchens, and boutique spaces.</p>
+            <div class="filter-bar">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="living">Living</button>
+                <button class="filter-btn" data-filter="dining">Dining</button>
+                <button class="filter-btn" data-filter="bedroom">Bedroom</button>
+                <button class="filter-btn" data-filter="kitchen">Kitchen</button>
+                <button class="filter-btn" data-filter="retail">Retail</button>
+            </div>
+            <div class="gallery" id="gallery">
+                <!-- 12 example items with categories -->
+                <div class="shot" data-cat="living"><img alt="Living Room" src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?q=80&w=1200&auto=format&fit=crop"/><div class="caption">Living — Walnut & Linen</div></div>
+                <div class="shot" data-cat="dining"><img alt="Dining" src="https://images.unsplash.com/photo-1554995207-c18c203602cb?q=80&w=1200&auto=format&fit=crop"/><div class="caption">Dining — Oak & Brass</div></div>
+                <div class="shot" data-cat="bedroom"><img alt="Bedroom" src="https://images.unsplash.com/photo-1505691938895-1758d7feb511?q=80&w=1200&auto=format&fit=crop"/><div class="caption">Bedroom — Linen & Cane</div></div>
+                <div class="shot" data-cat="kitchen"><img alt="Kitchen" src="https://images.unsplash.com/photo-1617093727343-374698b1bdb1?q=80&w=1200&auto=format&fit=crop"/><div class="caption">Kitchen — Stone & Oak</div></div>
+                <div class="shot" data-cat="retail"><img alt="Retail" src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?q=80&w=1200&auto=format&fit=crop"/><div class="caption">Retail — Custom Fixtures</div></div>
+                <div class="shot" data-cat="living"><img alt="Living" src="https://images.unsplash.com/photo-1505691938895-1758d7feb511?q=80&w=1200&auto=format&fit=crop"/><div class="caption">Living — Terracotta Accents</div></div>
+                <div class="shot" data-cat="dining"><img alt="Dining" src="https://images.unsplash.com/photo-1556912167-f556f1f39bf5?q=80&w=1200&auto=format&fit=crop"/><div class="caption">Dining — Minimal Lines</div></div>
+                <div class="shot" data-cat="bedroom"><img alt="Bedroom" src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?q=80&w=1200&auto=format&fit=crop"/><div class="caption">Bedroom — Warm Oak</div></div>
+                <div class="shot" data-cat="kitchen"><img alt="Kitchen" src="https://images.unsplash.com/photo-1556912167-f556f1f39bf5?q=80&w=1200&auto=format&fit=crop"/><div class="caption">Kitchen — Brass Details</div></div>
+                <div class="shot" data-cat="retail"><img alt="Retail" src="https://images.unsplash.com/photo-1582582621958-cdb2f4c7a2d1?q=80&w=1200&auto=format&fit=crop"/><div class="caption">Retail — Boutique Shelving</div></div>
+                <div class="shot" data-cat="living"><img alt="Living" src="https://images.unsplash.com/photo-1554995207-c18c203602cb?q=80&w=1200&auto=format&fit=crop"/><div class="caption">Living — Soft Textures</div></div>
+                <div class="shot" data-cat="dining"><img alt="Dining" src="https://images.unsplash.com/photo-1505691938895-1758d7feb511?q=80&w=1200&auto=format&fit=crop"/><div class="caption">Dining — Cane Chairs</div></div>
+            </div>
+        </div>
+        <div class="lightbox" id="lightbox"><div class="lightbox-content"><img alt="Preview" id="lightboxImage"></div></div>
+    </section>
+
+    <section id="products">
+        <div class="container">
+            <h2 class="section-title">Products</h2>
+            <p class="section-subtitle">A curated line of signature pieces—crafted in small batches with enduring materials.</p>
+            <div class="products-grid">
+                <div class="product">
+                    <img alt="Oak Dining Table" src="https://images.unsplash.com/photo-1505691723518-36a5ac3b2a49?q=80&w=1200&auto=format&fit=crop"/>
+                    <div class="info">
+                        <h4>Oak Dining Table</h4>
+                        <p>Solid oak with beveled edges, natural finish.</p>
+                    </div>
+                    <div class="actions"><a class="btn btn-primary" href="#contact">Enquire</a><a class="btn" href="#showcase">View in space</a></div>
+                </div>
+                <div class="product">
+                    <img alt="Linen Sofa" src="https://images.unsplash.com/photo-1484101403633-562f891dc89a?q=80&w=1200&auto=format&fit=crop"/>
+                    <div class="info">
+                        <h4>Linen Sofa</h4>
+                        <p>Feather cushions, kiln-dried frame, removable covers.</p>
+                    </div>
+                    <div class="actions"><a class="btn btn-primary" href="#contact">Enquire</a><a class="btn" href="#showcase">View in space</a></div>
+                </div>
+                <div class="product">
+                    <img alt="Cane Bed" src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?q=80&w=1200&auto=format&fit=crop"/>
+                    <div class="info">
+                        <h4>Cane Bed</h4>
+                        <p>Solid teak frame with hand-woven cane headboard.</p>
+                    </div>
+                    <div class="actions"><a class="btn btn-primary" href="#contact">Enquire</a><a class="btn" href="#showcase">View in space</a></div>
+                </div>
+                <div class="product">
+                    <img alt="Brass Lamp" src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?q=80&w=1200&auto=format&fit=crop"/>
+                    <div class="info">
+                        <h4>Brass Table Lamp</h4>
+                        <p>Soft diffused light with linen shade and brass base.</p>
+                    </div>
+                    <div class="actions"><a class="btn btn-primary" href="#contact">Enquire</a><a class="btn" href="#showcase">View in space</a></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="packages">
+        <div class="container">
+            <h2 class="section-title">Packages & Quotations</h2>
+            <p class="section-subtitle">Transparent pricing for complete interior solutions. Custom quotes available on request.</p>
+            <div class="products-grid">
+                <div class="product">
+                    <div class="info">
+                        <h4>1 BHK — Essentials</h4>
+                        <p>Living, 1 Bedroom, Kitchen — concept & detailed design, modular solutions, site supervision.</p>
+                        <ul style="margin:8px 0 0 18px;color:var(--muted);">
+                            <li>Design-only: layouts, mood boards, materials</li>
+                            <li>Turnkey: modular kitchen, wardrobes, TV unit, basic lighting</li>
+                            <li>Timeline: 6–8 weeks (post finalization)</li>
+                        </ul>
+                    </div>
+                    <div class="actions" style="justify-content: space-between; align-items: baseline;">
+                        <div style="display:flex;flex-direction:column;gap:4px;color:var(--secondary-text);">
+                            <span style="font-weight:700;">Design-only: ₹1.5 L</span>
+                            <span style="font-weight:700;">Turnkey: ₹3.9 L</span>
+                        </div>
+                        <a class="btn btn-primary" href="#contact">Get Quote</a>
+                    </div>
+                </div>
+                <div class="product">
+                    <div class="info">
+                        <h4>2 BHK — Premium</h4>
+                        <p>Living, 2 Bedrooms, Kitchen — full design, premium finishes, wardrobes & storage planning.</p>
+                        <ul style="margin:8px 0 0 18px;color:var(--muted);">
+                            <li>Design-only: layouts, 3D views, material specs</li>
+                            <li>Turnkey: kitchen, wardrobes, TV unit, study, basic false ceiling</li>
+                            <li>Timeline: 8–12 weeks (post finalization)</li>
+                        </ul>
+                    </div>
+                    <div class="actions" style="justify-content: space-between; align-items: baseline;">
+                        <div style="display:flex;flex-direction:column;gap:4px;color:var(--secondary-text);">
+                            <span style="font-weight:700;">Design-only: ₹2.5 L</span>
+                            <span style="font-weight:700;">Turnkey: ₹6.9 L</span>
+                        </div>
+                        <a class="btn btn-primary" href="#contact">Get Quote</a>
+                    </div>
+                </div>
+                <div class="product">
+                    <div class="info">
+                        <h4>3 BHK — Luxe</h4>
+                        <p>Living, 3 Bedrooms, Kitchen — high-detail design, bespoke furniture, complete execution.</p>
+                        <ul style="margin:8px 0 0 18px;color:var(--muted);">
+                            <li>Design-only: layouts, 3D, detailed drawings, finish schedules</li>
+                            <li>Turnkey: kitchen, wardrobes, paneling, storage, lighting plan</li>
+                            <li>Timeline: 12–16 weeks (post finalization)</li>
+                        </ul>
+                    </div>
+                    <div class="actions" style="justify-content: space-between; align-items: baseline;">
+                        <div style="display:flex;flex-direction:column;gap:4px;color:var(--secondary-text);">
+                            <span style="font-weight:700;">Design-only: ₹3.5 L</span>
+                            <span style="font-weight:700;">Turnkey: ₹9.9 L</span>
+                        </div>
+                        <a class="btn btn-primary" href="#contact">Get Quote</a>
+                    </div>
+                </div>
+            </div>
+            <p class="section-subtitle" style="margin-top:16px;">Prices are indicative and vary by scope, materials, and site conditions. Taxes extra.</p>
+            <div class="features-grid" style="margin-top:16px;">
+                <div class="card">
+                    <h3>Add-ons</h3>
+                    <p>Appliances package, wallpapers, curtains & blinds, décor styling, AC & electrical upgrades.</p>
+                </div>
+                <div class="card">
+                    <h3>Payment & EMI</h3>
+                    <p>Phased milestones aligned with design and execution stages. EMI options on request.</p>
+                </div>
+                <div class="card">
+                    <h3>Site Visit</h3>
+                    <p>Book a site visit and detailed measurement for a precise quotation.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="testimonials">
+        <div class="container">
+            <h2 class="section-title">Testimonials</h2>
+            <p class="section-subtitle">What our clients say about their transformed spaces.</p>
+            <div class="testimonials">
+                <div class="quote"><p>“Russet Studio brought warmth and clarity to our home. Every piece feels intentional.”</p><div class="author">— A. Mehta</div></div>
+                <div class="quote"><p>“Impeccable craftsmanship. The kitchen has become our favorite room.”</p><div class="author">— R. Shah</div></div>
+                <div class="quote"><p>“From concept to install, the process was smooth and professional.”</p><div class="author">— K. Verma</div></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="process">
+        <div class="container">
+            <h2 class="section-title">Our Process</h2>
+            <p class="section-subtitle">A collaborative journey—clarity at each step.</p>
+            <div class="timeline">
+                <div class="step"><h4>1. Consultation</h4><p>Understand needs, style, scope, timelines, and budget.</p></div>
+                <div class="step"><h4>2. Concept & Mood</h4><p>Visual directions, palettes, materials, and layout options.</p></div>
+                <div class="step"><h4>3. Detailed Design</h4><p>Technical drawings, 3D, joinery, hardware, and finish schedules.</p></div>
+                <div class="step"><h4>4. Fabrication</h4><p>Crafting furniture and site execution with quality checks.</p></div>
+                <div class="step"><h4>5. Install & Style</h4><p>White-glove installation, styling, and handover.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="container">
+            <h2 class="section-title">Get in Touch</h2>
+            <p class="section-subtitle">Tell us about your project. We usually respond within 24 hours.</p>
+            <div class="contact-wrap">
+                <div class="contact-card">
+                    <form id="contactForm">
+                        <div class="form-row">
+                            <div>
+                                <label for="name">Full Name</label>
+                                <input id="name" name="name" type="text" placeholder="Jane Doe" required>
+                            </div>
+                            <div>
+                                <label for="email">Email</label>
+                                <input id="email" name="email" type="email" placeholder="you@example.com" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div>
+                                <label for="phone">Phone</label>
+                                <input id="phone" name="phone" type="tel" placeholder="+91 98765 43210">
+                            </div>
+                            <div>
+                                <label for="service">Service</label>
+                                <input id="service" name="service" type="text" placeholder="Interior / Furniture / Kitchen">
+                            </div>
+                        </div>
+                        <div>
+                            <label for="message">Project Details</label>
+                            <textarea id="message" name="message" placeholder="Tell us about your space, timeline, and goals" required></textarea>
+                        </div>
+                        <div style="margin-top:12px;display:flex;gap:10px;align-items:center;">
+                            <button class="btn btn-primary" type="submit"><i class="fa-regular fa-paper-plane"></i> Send</button>
+                            <span id="formStatus" style="color:var(--muted);"></span>
+                        </div>
+                    </form>
+                </div>
+                <div class="contact-card">
+                    <h3 style="margin-top:0;color:var(--secondary-text);">Studio</h3>
+                    <p style="color:var(--muted);">B-12, Artisan Estate, Shanti Marg, Mumbai 400001</p>
+                    <p style="color:var(--muted);"><strong>Phone:</strong> +91 98765 43210</p>
+                    <p style="color:var(--muted);"><strong>Email:</strong> hello@russetstudio.in</p>
+                    <div style="height:220px;border:1px solid var(--border);border-radius:var(--radius-md);background:var(--elevated);display:grid;place-items:center;color:var(--muted);">
+                        Map preview
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="socials">
+                <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#" aria-label="Pinterest"><i class="fa-brands fa-pinterest"></i></a>
+                <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+            </div>
+            <div>&copy; <span id="year"></span> Russet Studio. All rights reserved.</div>
+        </div>
+    </footer>
+
+    <button id="themeToggle" style="position:fixed;right:16px;bottom:16px;z-index:1100;padding:10px 12px;border-radius:20px;border:1px solid var(--border);background:var(--elevated);color:var(--secondary-text);cursor:pointer;">Theme</button>
+
+    <script>
+        // Smooth scroll for in-page nav
+        document.querySelectorAll('a[data-tab]').forEach(link => {
+            link.addEventListener('click', e => {
+                e.preventDefault();
+                const id = link.getAttribute('href');
+                const target = document.querySelector(id);
+                if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+
+        // Gallery filters
+        const filters = document.querySelectorAll('.filter-btn');
+        const items = document.querySelectorAll('.shot');
+        filters.forEach(btn => btn.addEventListener('click', () => {
+            filters.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            const f = btn.dataset.filter;
+            items.forEach(it => {
+                it.classList.toggle('hidden', f !== 'all' && it.dataset.cat !== f);
+            });
+        }));
+
+        // Lightbox
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightboxImage');
+        document.getElementById('gallery').addEventListener('click', e => {
+            const shot = e.target.closest('.shot');
+            if (!shot) return;
+            const img = shot.querySelector('img');
+            lightboxImg.src = img.src;
+            lightbox.classList.add('open');
+        });
+        lightbox.addEventListener('click', () => lightbox.classList.remove('open'));
+
+        // Robust image fallback + lazy-loading
+        (function() {
+            const placeholder = encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='800' height='600'><rect width='100%' height='100%' fill='%23F5F0E6'/><text x='50%' y='50%' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-size='20' fill='%2365361E'>Image unavailable</text></svg>`);
+            const fallbackSrc = `data:image/svg+xml;utf8,${placeholder}`;
+            document.querySelectorAll('img').forEach(img => {
+                img.setAttribute('loading','lazy');
+                img.addEventListener('error', () => {
+                    if (img.dataset.fallbackApplied) return;
+                    img.dataset.fallbackApplied = '1';
+                    img.src = fallbackSrc;
+                }, { once: true });
+            });
+        })();
+
+        // Contact form demo submit
+        const form = document.getElementById('contactForm');
+        const formStatus = document.getElementById('formStatus');
+        form.addEventListener('submit', e => {
+            e.preventDefault();
+            formStatus.textContent = 'Sending...';
+            setTimeout(() => { form.reset(); formStatus.textContent = 'Thank you! We will get back to you shortly.'; }, 800);
+        });
+
+        // Footer year
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Theme toggle & header background (cycle russet → neutral → luxury)
+        (function() {
+            const THEMES = ['theme-russet', 'theme-neutral', 'theme-luxury'];
+            const body = document.body;
+            const saved = localStorage.getItem('theme');
+            const initial = THEMES.includes(saved) ? saved : (body.classList.contains('theme-russet') ? 'theme-russet' : 'theme-neutral');
+            body.classList.remove(...THEMES);
+            body.classList.add(initial);
+
+            function cssVar(name) { return getComputedStyle(document.documentElement).getPropertyValue(name).trim(); }
+            function updateHeaderBg() {
+                const header = document.querySelector('header');
+                const scrolled = window.scrollY > 10;
+                const alpha = cssVar(scrolled ? '--header-opaque-alpha-scrolled' : '--header-opaque-alpha') || '1';
+                header.style.background = `rgba(0,0,0,${alpha})`;
+            }
+            window.addEventListener('scroll', updateHeaderBg);
+            updateHeaderBg();
+
+            const toggle = document.getElementById('themeToggle');
+            toggle.addEventListener('click', () => {
+                const i = THEMES.findIndex(t => body.classList.contains(t));
+                const next = THEMES[(i + 1) % THEMES.length];
+                body.classList.remove(...THEMES);
+                body.classList.add(next);
+                localStorage.setItem('theme', next);
+                updateHeaderBg();
+            });
+        })();
+    </script>
+</body>
+</html>
+
+
